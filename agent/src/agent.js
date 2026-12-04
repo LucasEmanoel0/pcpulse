@@ -1,16 +1,19 @@
 import si from 'systeminformation';
 
 const cpu = await si.cpu();
-const mem = await si.mem();
+const mem = await si.memLayout();
+const meminfo = await si.mem();
 const mainboard = await si.system();
 const graph = await si.graphics();
 const disk = await si.diskLayout();
+const board = await si.baseboard();
 
 const cpudata = {
     manufacturer: cpu.manufacturer,
     brand: cpu.brand,
     speed: cpu.speed,
     cores: cpu.cores ,
+    physicalCores: cpu.physicalCores,
 
 }
 
@@ -19,11 +22,17 @@ const mainboarddata = {
     model: mainboard.model,
     version: mainboard.version
 }
+const baseboarddata = {
+    manufacturer: board.manufacturer,
+    model: board.model,
+    version: board.version
+}
 
 const memdata = {
-    total: mem.total,
-    free: mem.free,
-    used: mem.used,
+    total: meminfo.total,
+    free: meminfo.free,
+    used: meminfo.used,
+    type: mem[0].type,
 }
 const graphdata = {
     model: graph.controllers[0].model,
@@ -44,5 +53,6 @@ console.log(mainboarddata)
 console.log(memdata)
 console.log(graphdata)
 console.log(diskdata)
+console.log(baseboarddata)
 
 
